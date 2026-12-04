@@ -800,6 +800,7 @@ window.dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
     }
 
     .quick-preventivo-form input,
+    .quick-preventivo-form select,
     .quick-preventivo-form textarea {
         width: 100%;
         border: 1px solid #cbd5e1;
@@ -1159,7 +1160,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <input type="text" name="nome" placeholder="Nome e cognome *" required>
                     <input type="email" name="email" placeholder="Email *" required>
                     <input type="tel" name="telefono" placeholder="Telefono (opzionale)">
-                    <input type="number" id="persone" name="persone" min="1" max="20" inputmode="numeric" autocomplete="off" placeholder="Numero persone *" aria-label="Numero persone" required>
+                    <select id="persone" name="persone" aria-label="Numero persone" required>
+                        <option value="" selected disabled>Numero persone *</option>
+                        <option value="1">1 persona</option>
+                        <option value="2">2 persone</option>
+                        <option value="3">3 persone</option>
+                        <option value="4">4 persone</option>
+                        <option value="5">5 persone</option>
+                        <option value="6">6 persone</option>
+                        <option value="7">7 persone</option>
+                        <option value="8">8 persone</option>
+                    </select>
                     <div class="quote-date-fields full">
                         <div class="quote-date-field">
                             <label for="quoteCheckIn">Arrivo</label>
