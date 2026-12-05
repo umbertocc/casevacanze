@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>     <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -275,6 +275,56 @@ h1 { font-size: 3em; color: #111; margin-bottom: 15px; font-weight: 700; text-sh
   background: linear-gradient(135deg, #25d366, #1fa855);
   box-shadow: 0 8px 22px rgba(37, 211, 102, 0.25);
 }
+ @media (max-width: 768px) {
+    .cin-cis {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .hero-section-mare h1 {
+      font-size: 2em !important;
+      margin-bottom: 12px;
+    }
+    .hero-section-mare p {
+      font-size: 1em !important;
+      margin-bottom: 18px;
+    }
+  .container { padding: 15px; }
+  h1 { font-size: 1.8em; }
+  .info-grid { grid-template-columns: 1fr; }
+  .amenities { grid-template-columns: 1fr; }
+  .footer-container { grid-template-columns: 1fr; }
+  .hamburger { display: flex !important; }
+  .navbar-menu { position: fixed; left: -100%; top: 70px; flex-direction: column; background: white; width: 80%; max-width: 300px; height: calc(100vh - 70px); padding: 30px 20px; box-shadow: 2px 0 10px rgba(0,0,0,0.1); transition: left 0.3s; gap: 0; }
+  .navbar-menu.active { left: 0; }
+  .navbar-menu li { margin: 0; padding: 15px 0; border-bottom: 1px solid #ecf0f1; }
+  .navbar-menu a { display: block; font-size: 1.1em; }
+  .dropdown-menu { position: static; box-shadow: none; padding: 0 0 0 20px; margin: 0; opacity: 1; visibility: visible; transform: none; max-height: 0; overflow: hidden; transition: max-height 0.3s; }
+  .dropdown.active .dropdown-menu { max-height: 300px; padding: 10px 0 10px 20px; }
+  .dropdown-toggle { padding: 18px 0; font-size: 1.15em; }
+  .dropdown-menu a { padding: 10px 0; font-size: 1em; }
+  .price-section { padding: 25px 20px; margin: 0; }
+  .price { font-size: 2em; }
+  .price-desc { font-size: 0.95em; }
+  .whatsapp-float { bottom: 92px !important; }
+  .sticky-booking-cta {
+    /* Lascia spazio al badge CookieScript in basso a sinistra */
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .sticky-booking-cta-inner { flex-direction: row; align-items: center; justify-content: center; gap: 6px; width: 100%; max-width: 520px; }
+  .sticky-booking-cta-text { text-align: center; font-size: 0.92em; }
+  .sticky-booking-cta-link { width: 100%; min-width: 0; max-width: 460px; padding: 11px 14px; font-size: 0.98em; text-align: center; }
+  .sticky-booking-cta-link.compact { width: auto; flex: 1 1 0; max-width: none; min-width: 0; padding: 11px 8px; font-size: 0.84em; justify-content: center; white-space: normal; line-height: 1.15; }
+  .giorgio4-booking-grid {
+    gap: 12px;
+  }
+  .giorgio4-booking-modal-header,
+  .giorgio4-booking-modal-body {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
 </style>
 <!-- Structured Data (Schema.org) -->
 <script type="application/ld+json">
@@ -502,6 +552,7 @@ function gtag_report_conversion(url) {
   });
 }
 </script>
+
 <script>
 function gtag_report_whatsapp_conversion(url) {
   gtag('event', 'conversion', {
