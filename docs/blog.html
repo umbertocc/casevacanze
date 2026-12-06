@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Idee, itinerari e consigli per organizzare una vacanza a Torre Pali e scoprire il Salento: spiagge, borghi, eventi e tradizioni.">
+  <meta name="author" content="Torre Pali Vacanze">
+  <meta name="theme-color" content="#22577a">
+  <title>Blog sul Salento: guide e idee per la tua vacanza | Torre Pali Vacanze</title>
+  <link rel="canonical" href="https://torrepalivacanze.it/blog">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Blog sul Salento: guide e idee per la tua vacanza">
+  <meta property="og:description" content="Spiagge, itinerari e consigli locali per vivere al meglio Torre Pali e il Salento.">
+  <meta property="og:url" content="https://torrepalivacanze.it/blog">
+  <meta property="og:image" content="https://torrepalivacanze.it/img/torre-pali/torrepali14.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #22577a;
+      --ink: #193247;
+      --muted: #5d7180;
+      --sand: #f5f2eb;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding-top: 70px; color: var(--ink); background: #f7f9fa; font-family: 'Poppins', sans-serif; line-height: 1.65; }
+    a { color: inherit; }
+    .page-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .breadcrumb { padding: 22px 0 16px; color: var(--muted); font-size: .9rem; }
+    .breadcrumb a { color: var(--blue); text-underline-offset: 3px; }
+    .hero { position: relative; display: flex; min-height: 390px; align-items: flex-end; overflow: hidden; border-radius: 28px; background: #183b52; color: var(--white); }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
+    .hero::after { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 34, 51, .82), rgba(10, 34, 51, .12)), linear-gradient(0deg, rgba(10, 34, 51, .46), transparent 70%); content: ''; }
+    .hero-content { position: relative; z-index: 1; max-width: 700px; padding: 54px clamp(24px, 6vw, 72px); }
+    .eyebrow { margin: 0 0 12px; color: #c9e8ef; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 650px; margin: 0; font-size: clamp(2.35rem, 6vw, 4.4rem); line-height: 1.08; letter-spacing: -.04em; }
+    .hero-content > p:last-child { max-width: 590px; margin: 18px 0 0; color: rgba(255,255,255,.92); font-size: clamp(1rem, 2vw, 1.15rem); }
+    .intro { max-width: 760px; margin: 64px auto 34px; text-align: center; }
+    .intro h2 { margin: 0 0 12px; color: var(--blue); font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.2; }
+    .intro p { margin: 0; color: var(--muted); }
+    .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding-bottom: 68px; }
+    .article-card { overflow: hidden; border: 1px solid #e6ebee; border-radius: 18px; background: var(--white); box-shadow: 0 8px 26px rgba(25, 50, 71, .06); transition: transform .2s ease, box-shadow .2s ease; }
+    .article-card:hover { transform: translateY(-5px); box-shadow: 0 14px 34px rgba(25, 50, 71, .12); }
+    .article-card > a { display: flex; height: 100%; flex-direction: column; text-decoration: none; }
+    .article-card img { display: block; width: 100%; height: 210px; object-fit: cover; }
+    .article-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 22px; }
+    .category { margin: 0 0 9px; color: var(--blue); font-size: .75rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+    .article-copy h3 { margin: 0 0 10px; color: var(--ink); font-size: 1.22rem; line-height: 1.35; }
+    .article-copy > p:not(.category) { margin: 0 0 20px; color: var(--muted); font-size: .94rem; }
+    .read-more { margin-top: auto; color: var(--blue); font-size: .92rem; font-weight: 700; text-underline-offset: 4px; }
+    .cta { margin-bottom: 72px; padding: clamp(28px, 5vw, 48px); border-radius: 22px; background: var(--sand); text-align: center; }
+    .cta h2 { margin: 0 0 10px; color: var(--blue); font-size: clamp(1.55rem, 3vw, 2rem); }
+    .cta p { max-width: 610px; margin: 0 auto 22px; color: var(--muted); }
+    .cta-link { display: inline-block; padding: 13px 24px; border-radius: 999px; background: var(--blue); color: var(--white); font-weight: 700; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+    .cta-link:hover { transform: translateY(-2px); background: #17435f; }
+    .site-footer { padding: 28px 20px; background: #193247; color: #e6eef2; text-align: center; font-size: .9rem; }
+    .site-footer p { margin: 4px 0; }
+    .site-footer a { color: #e6eef2; text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid #e4a948; outline-offset: 4px; }
+    @media (max-width: 850px) {
+      .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .page-shell { width: min(100% - 28px, 460px); }
+      .breadcrumb { padding-top: 16px; }
+      .hero { min-height: 350px; border-radius: 20px; }
+      .hero-content { padding: 34px 24px; }
+      .hero::after { background: linear-gradient(0deg, rgba(10, 34, 51, .82), rgba(10, 34, 51, .08)); }
+      .intro { margin-top: 46px; }
+      .article-grid { grid-template-columns: 1fr; gap: 18px; padding-bottom: 48px; }
+      .article-card img { height: 220px; }
+      .cta { margin-bottom: 48px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div data-site-navbar data-language="it"></div>
+  <main class="page-shell">
+    <nav class="breadcrumb" aria-label="Percorso di navigazione">
+      <a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Blog</span>
+    </nav>
+
+    <header class="hero">
+      <img src="img/torre-pali/torrepali14.webp" alt="La spiaggia e il mare di Torre Pali nel Salento" fetchpriority="high">
+      <div class="hero-content">
+        <p class="eyebrow">Torre Pali Vacanze · Diario di viaggio</p>
+        <h1>Il Salento, da vivere</h1>
+        <p>Idee, itinerari e consigli locali per scoprire il mare, i borghi e le tradizioni della nostra terra.</p>
+      </div>
+    </header>
+
+    <section aria-labelledby="guide-title">
+      <div class="intro">
+        <p class="eyebrow" style="color: var(--blue);">Lasciati ispirare</p>
+        <h2 id="guide-title">Storie e guide per la tua prossima vacanza</h2>
+        <p>Una raccolta di spunti per organizzare il viaggio e goderti ogni giornata, dalle spiagge di Torre Pali alle meraviglie del Salento.</p>
+      </div>
+
+      <div class="article-grid">
+        <article class="article-card">
+          <a href="/torre-pali">
+            <img src="img/torre-pali/torrepali10.webp" alt="Il mare e la costa di Torre Pali" loading="lazy" decoding="async">
+            <div class="article-copy">
+              <p class="category">Destinazioni</p>
+              <h3>Torre Pali: la guida per scoprire il borgo sul mare</h3>
+              <p>Cosa vedere, dove passeggiare e come vivere il fascino autentico di questa località del basso Salento.</p>
+              <span class="read-more">Scopri la guida <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="article-card">
+          <a href="/spiagge-salento-sud">
+            <img src="img/torre-pali/torrepali15.webp" alt="Acqua cristallina sulla costa ionica del Salento" loading="lazy" decoding="async">
+            <div class="article-copy">
+              <p class="category">Mare e spiagge</p>
+              <h3>Le spiagge più belle del Salento ionico</h3>
+              <p>Da Torre Vado a Lido Marini: una guida per scegliere il mare giusto per ogni giornata.</p>
+              <span class="read-more">Esplora le spiagge <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="article-card">
+          <a href="/itinerario-7-giorni-salento">
+            <img src="img/baia-turchi/baia-turchi.jpg" alt="La costa salentina alla Baia dei Turchi" loading="lazy" decoding="async">
+            <div class="article-copy">
+              <p class="category">Itinerari</p>
+              <h3>Una settimana in Salento: itinerario giorno per giorno</h3>
+              <p>Sette giorni tra spiagge, città d’arte, borghi e sapori per comporre la tua vacanza ideale.</p>
+              <span class="read-more">Leggi l’itinerario <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="article-card">
+          <a href="/eventi-salento">
+            <img src="img/torre-pali/molo3.webp" alt="Il molo di Torre Pali al tramonto" loading="lazy" decoding="async">
+            <div class="article-copy">
+              <p class="category">Tradizioni ed eventi</p>
+              <h3>Feste, pizzica e tradizioni da vivere in Salento</h3>
+              <p>Scopri gli appuntamenti e le tradizioni che animano i paesi salentini durante l’anno.</p>
+              <span class="read-more">Scopri gli eventi <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+
+        <article class="article-card">
+          <a href="/faq-salento">
+            <img src="img/torre-pali/torrepali2.webp" alt="Una giornata di sole sul mare del Salento" loading="lazy" decoding="async">
+            <div class="article-copy">
+              <p class="category">Consigli di viaggio</p>
+              <h3>Prima volta in Salento? Le risposte alle domande più comuni</h3>
+              <p>Come arrivare, quando partire e quanti giorni dedicare alla scoperta del territorio.</p>
+              <span class="read-more">Leggi i consigli <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Pronto a organizzare la tua vacanza?</h2>
+      <p>Scopri le nostre case vacanza a Torre Pali e trova la soluzione giusta per il tuo soggiorno nel Salento.</p>
+      <a class="cta-link" href="/preventivo">Scopri le case e chiedi un preventivo</a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Torre Pali Vacanze · Salento, Puglia</p>
+    <p><a href="/">Torna alla home</a> · <a href="/contatti">Contatti</a> · <a href="/privacy">Privacy</a></p>
+  </footer>
+  <script defer src="/navbar.js"></script>
+</body>
+</html>

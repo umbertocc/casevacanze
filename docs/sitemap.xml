@@ -196,6 +196,13 @@
   
   <!-- Guide e Informazioni Salento -->
   <url>
+    <loc>https://torrepalivacanze.it/blog</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
     <loc>https://torrepalivacanze.it/faq-salento</loc>
       <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
