@@ -1,0 +1,53 @@
+name: Monthly Gemini blog draft
+
+on:
+  schedule:
+    - cron: '0 9 1 * *'
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: Optional topic for the draft
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate article draft
+        id: generate
+        run: node docs/scripts/generate-blog-draft.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
+          BLOG_TOPIC: ${{ inputs.topic }}
+
+      - name: Create review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TITLE: ${{ steps.generate.outputs.title }}
+          BRANCH_NAME: blog-draft-${{ github.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$BRANCH_NAME"
+          git add blog-drafts/
+          git commit -m 'Create monthly Salento blog draft'
+          git push --set-upstream origin "$BRANCH_NAME"
+          gh pr create \
+            --base "$GITHUB_REF_NAME" \
+            --head "$BRANCH_NAME" \
+            --title "Bozza blog: $PR_TITLE" \
+            --body 'Bozza generata con Gemini. Verifica accuratezza, aggiornamento delle informazioni locali, fonti, link e immagini prima di pubblicare. Questa PR non pubblica né modifica il sito.'
