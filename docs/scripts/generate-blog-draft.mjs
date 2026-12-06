@@ -1,6 +1,7 @@
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { requestWithRetry } from './gemini-api.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
 const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
@@ -36,7 +37,7 @@ const prompt = `Scrivi in italiano una bozza originale per il blog di un sito di
 Prepara un titolo informativo, un estratto di massimo 35 parole e almeno quattro sezioni, ognuna con almeno due paragrafi.
 Usa un tono accogliente e concreto, senza promozioni inventate. Non inventare date, orari, prezzi, indirizzi, servizi o dettagli locali non verificabili; evita informazioni temporanee e presenta i suggerimenti come indicazioni da controllare prima della pubblicazione. Non affermare di aver visitato luoghi. Non includere HTML, link, Markdown, introduzioni fuori tema o dati personali.`;
 
-const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+const response = await requestWithRetry(() => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
   method: 'POST',
   headers: {
     'Content-Type': 'application/json',
@@ -55,7 +56,7 @@ const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/m
     },
   }),
   signal: AbortSignal.timeout(requestTimeoutMs),
-}).catch((error) => {
+})).catch((error) => {
   if (error.name === 'TimeoutError') {
     throw new Error(`Gemini did not respond within ${requestTimeoutMs / 1000} seconds. Please retry later or check Gemini API availability and quota.`);
   }
@@ -63,7 +64,10 @@ const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/m
 });
 
 if (!response.ok) {
-  throw new Error(`Gemini API request failed with status ${response.status}. Check the API key, model access, and quota.`);
+  const guidance = response.status >= 500
+    ? 'Gemini may be temporarily unavailable; retry the workflow later.'
+    : 'Check the API key, model access, and quota.';
+  throw new Error(`Gemini API request failed with status ${response.status} after automatic retries. ${guidance}`);
 }
 
 const payload = await response.json();
