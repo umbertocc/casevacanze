@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
 const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 const apiKey = process.env.GEMINI_API_KEY;
+const requestTimeoutMs = 300_000;
 
 if (!apiKey) {
   throw new Error('Missing GEMINI_API_KEY secret.');
@@ -50,10 +51,15 @@ const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/m
       responseMimeType: 'application/json',
       responseSchema,
       temperature: 0.6,
-      maxOutputTokens: 5000,
+      maxOutputTokens: 2500,
     },
   }),
-  signal: AbortSignal.timeout(120_000),
+  signal: AbortSignal.timeout(requestTimeoutMs),
+}).catch((error) => {
+  if (error.name === 'TimeoutError') {
+    throw new Error(`Gemini did not respond within ${requestTimeoutMs / 1000} seconds. Please retry later or check Gemini API availability and quota.`);
+  }
+  throw error;
 });
 
 if (!response.ok) {
