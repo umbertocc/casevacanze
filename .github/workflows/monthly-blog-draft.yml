@@ -1,4 +1,4 @@
-name: Monthly Gemini blog draft
+name: Monthly Salento news blog draft
 
 on:
   schedule:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       topic:
-        description: Optional topic for the draft
+        description: Optional keywords to focus the Salento news search
         required: false
         type: string
 
@@ -50,4 +50,4 @@ jobs:
             --base "$GITHUB_REF_NAME" \
             --head "$BRANCH_NAME" \
             --title "Bozza blog: $PR_TITLE" \
-            --body 'Bozza generata con Gemini. Verifica accuratezza, aggiornamento delle informazioni locali, fonti, link e immagini prima di pubblicare. Questa PR non pubblica né modifica il sito.'
+            --body 'Bozza riassuntiva generata con Gemini da notizie trovate tramite Google Search. Verifica accuratezza, aggiornamento delle informazioni locali e fonti collegate prima di pubblicare. Questa PR non pubblica né modifica il sito.'
