@@ -1,7 +1,7 @@
 import { appendFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { requestWithRetry } from './gemini-api.mjs';
+import { getApiErrorMessage, requestWithRetry } from './gemini-api.mjs';
 import { extractGroundedArticle, renderDraft } from './blog-article.mjs';
 
 const repositoryRoot = fileURLToPath(new URL('../../', import.meta.url));
@@ -70,10 +70,14 @@ const response = await requestWithRetry(() => fetch('https://generativelanguage.
 });
 
 if (!response.ok) {
-  const guidance = response.status >= 500
-    ? 'Gemini may be temporarily unavailable; retry the workflow later.'
-    : 'Check the API key, model access, and quota.';
-  throw new Error(`Gemini API request failed with status ${response.status} after automatic retries. ${guidance}`);
+  const providerMessage = await getApiErrorMessage(response);
+  const guidance = response.status === 429
+    ? 'Gemini is rate-limiting requests or the API quota is exhausted. Check the project quota and usage in Google AI Studio; wait for the quota window to reset or adjust the plan before rerunning.'
+    : response.status >= 500
+      ? 'Gemini may be temporarily unavailable; retry the workflow later.'
+      : 'Check the API key, model access, and quota.';
+  const details = providerMessage ? ` Gemini details: ${providerMessage}` : '';
+  throw new Error(`Gemini API request failed with status ${response.status} after automatic retries. ${guidance}${details}`);
 }
 
 const { article, sources } = extractGroundedArticle(await response.json());

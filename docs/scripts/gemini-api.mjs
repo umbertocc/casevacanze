@@ -1,5 +1,5 @@
 const retryableStatuses = new Set([429, 500, 502, 503, 504]);
-const maxAttempts = 3;
+const maxAttempts = 4;
 const initialDelayMs = 2_000;
 const maxRetryAfterMs = 60_000;
 
@@ -30,5 +30,17 @@ export async function requestWithRetry(request, { wait = (milliseconds) => new P
     await response.body?.cancel();
     console.warn(`Gemini returned HTTP ${response.status}; retrying in ${Math.ceil(delayMs / 1000)} seconds (attempt ${attempt}/${maxAttempts}).`);
     await wait(delayMs);
+  }
+}
+
+export async function getApiErrorMessage(response) {
+  try {
+    const payload = await response.json();
+    const message = payload?.error?.message;
+    return typeof message === 'string'
+      ? message.replace(/[\r\n\t]+/g, ' ').slice(0, 500)
+      : '';
+  } catch {
+    return '';
   }
 }

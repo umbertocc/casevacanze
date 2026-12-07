@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { requestWithRetry } from './gemini-api.mjs';
+import { getApiErrorMessage, requestWithRetry } from './gemini-api.mjs';
 
 test('retries a temporary 503 response and returns the successful response', async () => {
   let attempts = 0;
@@ -28,7 +28,7 @@ test('does not retry a permanent 403 response', async () => {
   assert.equal(attempts, 1);
 });
 
-test('stops after three attempts when Gemini keeps returning 503', async () => {
+test('stops after four attempts when Gemini keeps returning 503', async () => {
   let attempts = 0;
   const response = await requestWithRetry(async () => {
     attempts += 1;
@@ -36,5 +36,19 @@ test('stops after three attempts when Gemini keeps returning 503', async () => {
   }, { wait: async () => {} });
 
   assert.equal(response.status, 503);
-  assert.equal(attempts, 3);
+  assert.equal(attempts, 4);
+});
+
+test('extracts and limits the provider error message', async () => {
+  const response = new Response(JSON.stringify({
+    error: { message: 'Quota exceeded\nTry again later.' },
+  }), { status: 429 });
+
+  assert.equal(await getApiErrorMessage(response), 'Quota exceeded Try again later.');
+});
+
+test('returns an empty provider error message for an unrecognized response', async () => {
+  const response = new Response('not json', { status: 429 });
+
+  assert.equal(await getApiErrorMessage(response), '');
 });
