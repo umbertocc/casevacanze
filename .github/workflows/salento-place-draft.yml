@@ -1,0 +1,51 @@
+name: Salento place blog draft
+
+on:
+  workflow_dispatch:
+    inputs:
+      place:
+        description: Optional exact attraction name from input/attrazioni_salento.json; leave blank for Gemini to choose
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Generate place article draft
+        id: generate
+        run: node docs/scripts/generate-place-draft.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
+          BLOG_PLACE: ${{ inputs.place }}
+
+      - name: Create review pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TITLE: ${{ steps.generate.outputs.title }}
+          BRANCH_NAME: place-draft-${{ github.run_id }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$BRANCH_NAME"
+          git add blog-drafts/
+          git commit -m 'Create Salento place blog draft'
+          git push --set-upstream origin "$BRANCH_NAME"
+          gh pr create \
+            --base "$GITHUB_REF_NAME" \
+            --head "$BRANCH_NAME" \
+            --title "Bozza guida: $PR_TITLE" \
+            --body 'Bozza turistica generata con Gemini e Google Search. Verifica accuratezza, accessibilità, dettagli pratici e fonti prima di pubblicare. Questa PR non pubblica né modifica il sito.'

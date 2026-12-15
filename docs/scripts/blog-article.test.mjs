@@ -56,4 +56,34 @@ test('renders source attribution in the review draft', () => {
   assert.match(markdown, /## Fonti consultate/);
   assert.ok(markdown.includes('- [Fonte \\[locale\\]](https://news.example.it/articolo)'));
   assert.match(markdown, /status: bozza-da-verificare/);
+  assert.match(markdown, /Bozza riassuntiva generata con Gemini/);
+});
+
+test('renders place-specific review guidance for a tourism draft', () => {
+  const result = extractGroundedArticle(createResponse([
+    { type: 'url_citation', title: 'Fonte locale', url: 'https://news.example.it/luogo' },
+  ]));
+  const markdown = renderDraft({ ...result, created: '2026-12-07', type: 'place' });
+
+  assert.match(markdown, /Guida a un luogo del Salento/);
+  assert.match(markdown, /Verificare contenuti, accessibilità e dettagli pratici/);
+  assert.doesNotMatch(markdown, /notizie trovate con Google Search/);
+});
+
+test('preserves attraction IDs and writes the selected attraction in place draft metadata', () => {
+  const response = createResponse([
+    { type: 'url_citation', title: 'Fonte locale', url: 'https://news.example.it/luogo' },
+  ]);
+  response.outputs[0].content[0].text = JSON.stringify({ ...article, attraction_id: 24 });
+  const result = extractGroundedArticle(response);
+  const markdown = renderDraft({
+    ...result,
+    created: '2026-12-15',
+    type: 'place',
+    attraction: { id: 24, nome: 'Grotta Zinzulusa' },
+  });
+
+  assert.equal(result.article.attractionId, 24);
+  assert.match(markdown, /attraction_id: 24/);
+  assert.match(markdown, /attraction: "Grotta Zinzulusa"/);
 });

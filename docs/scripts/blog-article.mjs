@@ -28,6 +28,7 @@ export function extractGroundedArticle(payload) {
   if (
     typeof article.title !== 'string'
     || typeof article.excerpt !== 'string'
+    || (article.attraction_id !== undefined && (!Number.isInteger(article.attraction_id) || article.attraction_id < 1))
     || !Array.isArray(article.sections)
     || article.sections.length < 3
     || article.sections.some((section) => (
@@ -44,6 +45,7 @@ export function extractGroundedArticle(payload) {
   article = {
     title: article.title.trim().replace(/[\r\n]+/g, ' ').slice(0, 120),
     excerpt: article.excerpt.trim().replace(/[\r\n]+/g, ' ').slice(0, 300),
+    ...(article.attraction_id !== undefined ? { attractionId: article.attraction_id } : {}),
     sections: article.sections.map((section) => ({
       heading: section.heading.trim().replace(/[\r\n]+/g, ' ').slice(0, 120),
       paragraphs: section.paragraphs.map((paragraph) => paragraph.trim().replace(/\s+/g, ' ')),
@@ -92,16 +94,21 @@ export function extractGroundedArticle(payload) {
   return { article, sources };
 }
 
-export function renderDraft({ article, sources, created }) {
+export function renderDraft({ article, sources, created, type = 'news', attraction }) {
+  const introduction = type === 'place'
+    ? `> Guida a un luogo del Salento generata con Gemini il ${created} sulla base di fonti trovate con Google Search. Verificare contenuti, accessibilità e dettagli pratici prima della pubblicazione.`
+    : `> Bozza riassuntiva generata con Gemini il ${created} sulla base di notizie trovate con Google Search. Verificare contenuti e fonti prima della pubblicazione.`;
+
   return [
     '---',
     `title: ${JSON.stringify(article.title)}`,
     `description: ${JSON.stringify(article.excerpt)}`,
     `created: ${created}`,
+    ...(attraction ? [`attraction_id: ${attraction.id}`, `attraction: ${JSON.stringify(attraction.nome)}`] : []),
     'status: bozza-da-verificare',
     '---',
     '',
-    `> Bozza riassuntiva generata con Gemini il ${created} sulla base di notizie trovate con Google Search. Verificare contenuti e fonti prima della pubblicazione.`,
+    introduction,
     '',
     `# ${article.title}`,
     '',
