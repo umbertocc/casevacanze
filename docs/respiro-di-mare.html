@@ -1423,7 +1423,7 @@ Scopri anche <a href="/case-vacanze" style="color: #22577a; font-weight: 600;">l
 </div>
 </div>
 <div class="footer-bottom">
-<p>&copy; 2026 Torre Pali Vacanze. Tutti i diritti riservati.</p>
+<p>&copy; 2027 Torre Pali Vacanze. Tutti i diritti riservati.</p>
 </div>
 </footer>
 
@@ -1517,7 +1517,8 @@ document.addEventListener('DOMContentLoaded', function() {
     const cancelBtn = document.getElementById('annullaPrenotaModal'); if (cancelBtn) cancelBtn.onclick = closeModal;
     document.getElementById('prenotaForm').onsubmit = async function(ev) { ev.preventDefault(); const form = ev.target; const arrivo = form.arrivo.value.trim(); const partenza = form.partenza.value.trim(); if (!arrivo || !partenza) { alert('Compila sia la data di arrivo che di partenza!'); return; } modalBody.innerHTML = '<div style="text-align:center;padding:32px 0;"><div style="border:4px solid #f3f3f3;border-top:4px solid #188841;border-radius:50%;width:32px;height:32px;animation:spin 1s linear infinite;margin:0 auto 18px auto;"></div><span style="color:#188841;font-weight:500;">Invio in corso...</span></div>'; const nome = form.nome.value, email = form.email.value, telefono = form.telefono.value, persone = form.persone.value, messaggio = form.messaggio.value, casa = form.casa.value; try { const response = await fetch('https://demo-mail-993653817397.europe-west8.run.app/api/preventivi/public', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'application/json' }, body: new URLSearchParams({ nome, email, telefono, appartamento: casa, arrivo, partenza, persone, messaggio, source: 'case-vacanze-modal' }) }); modalBody.innerHTML = response.ok ? '<div style="text-align:center;padding:32px 0;"><h2 style="color:#2d7a46;">Richiesta inviata!</h2><p>Grazie per aver richiesto il preventivo.<br>Ti ricontatteremo al più presto.</p><button id="closePrenotaModal2" style="margin-top:18px;background:#2d7a46;color:#fff;padding:10px 22px;border:none;border-radius:6px;font-size:1em;cursor:pointer;">Chiudi</button></div>' : '<div style="text-align:center;padding:32px 0;"><h2 style="color:#b91c1c;">Errore nell\'invio</h2><p>Si è verificato un errore nell\'invio della richiesta.<br>Riprova o contattaci via WhatsApp.</p><button id="closePrenotaModal2" style="margin-top:18px;background:#b91c1c;color:#fff;padding:10px 22px;border:none;border-radius:6px;font-size:1em;cursor:pointer;">Chiudi</button></div>'; } catch (err) { modalBody.innerHTML = '<div style="text-align:center;padding:32px 0;"><h2 style="color:#b91c1c;">Errore nell\'invio</h2><p>Si è verificato un errore nell\'invio della richiesta.<br>Riprova o contattaci via WhatsApp.</p><button id="closePrenotaModal2" style="margin-top:18px;background:#b91c1c;color:#fff;padding:10px 22px;border:none;border-radius:6px;font-size:1em;cursor:pointer;">Chiudi</button></div>'; } const closeBtn = document.getElementById('closePrenotaModal2'); if (closeBtn) closeBtn.onclick = closeModal; };
   }
-  if (infoCta) {
+
+  if (infoCta) {
     infoCta.addEventListener('click', function(e) {
       e.preventDefault();
       openCaseVacanzeQuoteModal();
